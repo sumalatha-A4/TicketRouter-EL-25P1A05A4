@@ -16,6 +16,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+
+  # BACKEND CI
   backend-ci:
     name: Backend validation
     runs-on: ubuntu-latest
@@ -54,7 +56,7 @@ jobs:
           test -f models/model.pt
           test -f models/featurizer.json
 
-          echo "Production model downloaded successfully."
+          echo "Model downloaded successfully."
 
       - name: Compile backend and model code
         run: python -m compileall -q app src
@@ -70,6 +72,7 @@ jobs:
           print("Backend imports successfully.")
           PY
 
+  # FRONTEND CI
   frontend-ci:
     name: Frontend validation
     runs-on: ubuntu-latest
@@ -98,6 +101,7 @@ jobs:
       - name: Build frontend
         run: npm run build
 
+  # DOCKER BUILD AND PUSH
   docker-build-push:
     name: Build and publish Docker image
     runs-on: ubuntu-latest
@@ -112,7 +116,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Download production model release
+      - name: Download production model
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -131,6 +135,8 @@ jobs:
           test -f models/model.pt
           test -f models/featurizer.json
 
+          echo "Docker model files verified."
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
@@ -147,5 +153,5 @@ jobs:
           context: .
           push: true
           tags: |
-            ghcr.io/${{ github.repository }}:latest
-            ghcr.io/${{ github.repository }}:${{ github.sha }}
+            ghcr.io/sumalatha-a4/ticketrouter:latest
+            ghcr.io/sumalatha-a4/ticketrouter:${{ github.sha }}
