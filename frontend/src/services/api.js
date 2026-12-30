@@ -8,7 +8,7 @@ const api = axios.create({
   ).replace(/\/+$/, ""),
   timeout: 30000,
   headers: {
-    "Content-Type": "application/json",
+    "Content-Type": "application/json", 
   },
 });
 
