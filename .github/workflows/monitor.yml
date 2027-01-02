@@ -1,3 +1,4 @@
+
 name: TicketRouter Evidently Monitoring
 
 on:
@@ -18,6 +19,9 @@ jobs:
     name: Evidently Data Drift Monitoring
     runs-on: ubuntu-latest
     timeout-minutes: 20
+
+    env:
+      TICKETROUTER_API_URL: https://ticketrouter-latest-xfdl.onrender.com/api/tickets
 
     steps:
       - name: Checkout repository
@@ -95,3 +99,4 @@ jobs:
           path: reports/
           if-no-files-found: warn
           retention-days: 30
+
