@@ -1,5 +1,4 @@
 
-
 FROM python:3.11-slim
 
 WORKDIR /app
@@ -22,5 +21,8 @@ COPY app/ ./app/
 # Copy source code
 COPY src/ ./src/
 
-# Render provides PORT at runtime
+# Copy trained model files
+COPY models/ ./models/
+
+# Start FastAPI server
 CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
