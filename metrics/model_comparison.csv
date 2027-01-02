@@ -1,0 +1,4 @@
+Metric,Baseline,FastText,Better Model
+Accuracy,0.5586093493,0.5525017618,Baseline
+Macro F1,0.4957195469,0.5331219109,FastText
+Training Time (seconds),28.6174473763,174.0859677792,Baseline

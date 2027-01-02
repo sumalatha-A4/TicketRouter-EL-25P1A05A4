@@ -425,10 +425,15 @@ def main():
         ) as file:
             json.dump(metrics, file, indent=2)
 
-        mlflow.log_metric(
-            "train_seconds",
-            train_seconds
-        )
+        mlflow.log_metrics({
+            "accuracy": float(final_accuracy),
+            "macro_f1": float(final_macro_f1),
+            "train_seconds": float(train_seconds)
+        })
+
+        # Log model and evaluation files to MLflow
+        mlflow.log_artifacts(str(model_dir), artifact_path="model")
+        mlflow.log_artifacts(str(metrics_dir), artifact_path="metrics")
 
         print("\nTraining completed!")
         print("Final metrics:", metrics)
